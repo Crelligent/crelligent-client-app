@@ -22,8 +22,10 @@ export default function OnboardingWizard() {
     const [mode, setMode] = useState<'form' | 'excel'>('form')
     const [step, setStep] = useState(1)
     const [companyName, setCompanyName] = useState('')
+    const [mission, setMission] = useState('')
+    const [vision, setVision] = useState('')
+    const [goalsObjectives, setGoalsObjectives] = useState('')
     const [l1Design, setL1Design] = useState('')
-    const [l2Processes, setL2Processes] = useState('')
     const [l3Systems, setL3Systems] = useState('')
     const [l4l5Notes, setL4l5Notes] = useState('')
     const [excelFileName, setExcelFileName] = useState('')
@@ -241,31 +243,55 @@ export default function OnboardingWizard() {
                             )}
 
                             {step === 2 && (
-                                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex-1 space-y-5">
+                                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex-1 space-y-4">
                                     <div>
-                                        <h2 className="text-2xl font-display font-medium mb-1 text-white">L1 Business Design &amp; L2 Processes</h2>
-                                        <p className="text-sm text-white/50 font-light">Capture your value model and top daily workflows.</p>
+                                        <h2 className="text-2xl font-display font-medium mb-1 text-white">Mission, Vision, Goals &amp; L1–L2 Core</h2>
+                                        <p className="text-sm text-white/50 font-light">Define your strategic intent, goals, and core operating workflows.</p>
+                                    </div>
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div>
+                                            <label className="block text-[10px] font-mono tracking-widest text-white/50 uppercase mb-1.5">
+                                                Mission Statement
+                                            </label>
+                                            <textarea
+                                                value={mission}
+                                                onChange={(e) => setMission(e.target.value)}
+                                                className="w-full h-20 p-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-[var(--color-teal)] text-white placeholder:text-white/20 text-xs resize-none"
+                                                placeholder="Why does your enterprise exist?"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="block text-[10px] font-mono tracking-widest text-white/50 uppercase mb-1.5">
+                                                Vision Statement
+                                            </label>
+                                            <textarea
+                                                value={vision}
+                                                onChange={(e) => setVision(e.target.value)}
+                                                className="w-full h-20 p-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-[var(--color-teal)] text-white placeholder:text-white/20 text-xs resize-none"
+                                                placeholder="Where are you headed in 5–10 years?"
+                                            />
+                                        </div>
                                     </div>
                                     <div>
-                                        <label className="block text-[10px] font-mono tracking-widest text-white/50 uppercase mb-2">
-                                            L1 · Core Revenue Model &amp; Value Proposition
+                                        <label className="block text-[10px] font-mono tracking-widest text-white/50 uppercase mb-1.5">
+                                            Core Values, Goals &amp; 1–3 Year Objectives
+                                        </label>
+                                        <textarea
+                                            value={goalsObjectives}
+                                            onChange={(e) => setGoalsObjectives(e.target.value)}
+                                            className="w-full h-20 p-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-[var(--color-teal)] text-white placeholder:text-white/20 text-xs resize-none"
+                                            placeholder="Top measurable goals, core values, and strategic objectives..."
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className="block text-[10px] font-mono tracking-widest text-white/50 uppercase mb-1.5">
+                                            L1 &amp; L2 · Revenue Model &amp; Top Core Processes
                                         </label>
                                         <textarea
                                             value={l1Design}
                                             onChange={(e) => setL1Design(e.target.value)}
-                                            className="w-full h-24 p-4 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-[var(--color-teal)] text-white placeholder:text-white/20 text-sm resize-none"
-                                            placeholder="Top products/services, target segments, and pricing structure..."
-                                        />
-                                    </div>
-                                    <div>
-                                        <label className="block text-[10px] font-mono tracking-widest text-white/50 uppercase mb-2">
-                                            L2 · Top 3 Core Operational Processes &amp; Bottlenecks
-                                        </label>
-                                        <textarea
-                                            value={l2Processes}
-                                            onChange={(e) => setL2Processes(e.target.value)}
-                                            className="w-full h-24 p-4 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-[var(--color-teal)] text-white placeholder:text-white/20 text-sm resize-none"
-                                            placeholder="1. Order Fulfillment · 2. Procurement · 3. Client Onboarding..."
+                                            className="w-full h-20 p-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-[var(--color-teal)] text-white placeholder:text-white/20 text-xs resize-none"
+                                            placeholder="Core products/pricing + top workflows (e.g. Fulfillment, Procurement, Onboarding)..."
                                         />
                                     </div>
                                 </motion.div>
